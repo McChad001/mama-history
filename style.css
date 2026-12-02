@@ -1,0 +1,237 @@
+/* ===== 给妈妈的历史课 · 样式 ===== */
+:root{
+  --paper:#f7f2e7;
+  --card:#fffdf7;
+  --ink:#221f1b;
+  --ink2:#5f564b;
+  --ink3:#8b8175;
+  --accent:#a03c2c;
+  --accent-soft:#f0e0d8;
+  --gold:#b08d57;
+  --line:#e6dcc8;
+  --fs:20px;
+  --radius:18px;
+  --player-h:88px;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:var(--fs);
+  line-height:1.9;
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior-y:none;
+}
+body.dark{
+  --paper:#17161a;
+  --card:#232128;
+  --ink:#eae3d6;
+  --ink2:#b9b0a2;
+  --ink3:#8d8578;
+  --line:#38343c;
+  --accent:#e0806a;
+  --accent-soft:#3a2b28;
+}
+img{display:block;max-width:100%;}
+button{font-family:inherit;font-size:inherit;cursor:pointer;border:0;background:none;color:inherit;}
+
+.app{max-width:620px;margin:0 auto;padding:0 16px calc(var(--player-h) + 32px);}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(10px);
+  margin:0 -16px;padding:16px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+}
+.brand{flex:1;min-width:0;}
+.brand h1{
+  margin:0;font-size:26px;line-height:1.3;letter-spacing:2px;
+  font-family:"Songti SC","Noto Serif SC","STSong",serif;font-weight:700;
+}
+.brand p{margin:2px 0 0;font-size:14px;color:var(--ink3);letter-spacing:1px;}
+.icon-btn{
+  width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;
+  font-size:17px;color:var(--ink2);flex:none;
+}
+.icon-btn:active{transform:scale(.94);}
+.icon-btn.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+/* ---------- 时间轴 ---------- */
+.timeline-wrap{position:relative;margin:18px -16px 8px;padding:0 16px;}
+.timeline-wrap::after{
+  content:"";position:absolute;top:0;right:0;bottom:12px;width:36px;pointer-events:none;
+  background:linear-gradient(to right, transparent, var(--paper));
+}
+.timeline{
+  display:flex;gap:10px;overflow-x:auto;padding:6px 0 12px;
+  scrollbar-width:none;
+}
+.timeline::-webkit-scrollbar{display:none;}
+.era{
+  flex:none;border:1px solid var(--line);background:var(--card);
+  border-radius:999px;padding:10px 18px;font-size:15px;color:var(--ink2);
+  white-space:nowrap;line-height:1.4;
+}
+.era b{display:block;font-size:16px;color:var(--ink);font-weight:600;}
+.era.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+.era.active b{color:#fff;}
+
+/* ---------- 季 ---------- */
+.season{margin:26px 0 8px;scroll-margin-top:96px;}
+.season-head{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;}
+.season-head h2{
+  margin:0;font-size:22px;font-family:"Songti SC","Noto Serif SC",serif;letter-spacing:1px;
+}
+.season-era{font-size:13px;color:var(--ink3);letter-spacing:.5px;}
+.season-intro{font-size:15px;color:var(--ink2);margin:0 0 14px;line-height:1.7;}
+
+/* ---------- 卡片 ---------- */
+.card{
+  display:flex;gap:14px;align-items:stretch;
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:12px;margin-bottom:12px;
+  width:100%;text-align:left;
+}
+.card:active{transform:scale(.99);}
+.card .thumb{
+  width:92px;height:92px;flex:none;border-radius:12px;overflow:hidden;
+  background:linear-gradient(135deg,#e9e1cf,#d8cdb5);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:13px;letter-spacing:1px;
+}
+.card .thumb img{width:100%;height:100%;object-fit:cover;}
+.card .body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;}
+.card .no{
+  font-size:12px;color:var(--accent);letter-spacing:1px;margin-bottom:2px;
+  font-variant-numeric:tabular-nums;
+}
+.card h3{
+  margin:0;font-size:20px;line-height:1.4;font-weight:650;letter-spacing:.5px;
+}
+.card .sub{font-size:14px;color:var(--ink3);margin-top:3px;line-height:1.5;}
+.card .tag{
+  align-self:flex-start;margin-top:6px;font-size:12px;
+  color:var(--accent);background:var(--accent-soft);
+  padding:2px 10px;border-radius:999px;
+}
+.card.locked{opacity:.62;}
+.card.locked .thumb{filter:grayscale(1);}
+.card.locked .tag{color:var(--ink3);background:transparent;border:1px solid var(--line);}
+
+/* ---------- 续听 ---------- */
+.resume{
+  margin-top:16px;background:var(--accent);color:#fff;border-radius:var(--radius);
+  padding:16px 18px;display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+}
+.resume .r1{font-size:13px;opacity:.85;letter-spacing:1px;}
+.resume .r2{font-size:19px;font-weight:600;margin-top:2px;}
+.resume .play-dot{
+  width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:18px;
+}
+
+/* ---------- 故事页 ---------- */
+.story{
+  position:fixed;inset:0;z-index:40;background:var(--paper);
+  overflow-y:auto;display:none;
+  padding-bottom:calc(var(--player-h) + 20px);
+}
+.story.open{display:block;}
+.story-inner{max-width:620px;margin:0 auto;padding:0 16px 40px;}
+.story-top{
+  position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;
+  padding:14px 0;background:color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter:blur(10px);
+}
+.back{
+  width:48px;height:48px;border-radius:14px;border:1px solid var(--line);
+  background:var(--card);display:flex;align-items:center;justify-content:center;font-size:20px;flex:none;
+}
+.hero{
+  width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);
+  background:#e9e1cf;
+}
+.caption{font-size:13px;color:var(--ink3);margin:8px 0 0;line-height:1.6;}
+.story h2{
+  margin:20px 0 4px;font-size:28px;line-height:1.35;letter-spacing:1px;
+  font-family:"Songti SC","Noto Serif SC",serif;
+}
+.story .meta{font-size:14px;color:var(--ink3);margin-bottom:18px;letter-spacing:.5px;}
+.paragraph{font-size:var(--fs);line-height:1.95;margin:0 0 18px;letter-spacing:.3px;}
+.paragraph .hl{color:var(--accent);font-weight:600;}
+.note{
+  background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);
+  border-radius:12px;padding:14px 16px;margin:22px 0;font-size:16px;color:var(--ink2);line-height:1.8;
+}
+.note b{display:block;font-size:13px;color:var(--gold);letter-spacing:2px;margin-bottom:6px;}
+.ask{
+  background:var(--accent-soft);border-radius:14px;padding:16px 18px;margin:22px 0;
+  font-size:17px;line-height:1.8;color:var(--ink);
+}
+.ask b{display:block;font-size:13px;color:var(--accent);letter-spacing:2px;margin-bottom:6px;}
+.key{
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:16px 0;margin:22px 0;font-size:18px;line-height:1.8;color:var(--ink);
+  font-family:"Songti SC","Noto Serif SC",serif;
+}
+.next{
+  background:var(--card);border:1px dashed var(--line);border-radius:14px;
+  padding:14px 16px;font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:10px;
+}
+.next b{color:var(--ink);}
+.next .btn-next{
+  display:inline-block;margin-top:10px;padding:10px 18px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:15px;
+}
+
+/* ---------- 播放条 ---------- */
+.player{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;
+  background:color-mix(in srgb, var(--card) 96%, transparent);
+  backdrop-filter:blur(14px);
+  border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  display:none;
+}
+.player.show{display:block;}
+.player-row{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:8px;}
+.player-row + .bar{margin:7px auto 7px;max-width:620px;}
+.player-row .p-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;}
+.player-row .p-time{margin-left:auto;font-size:13px;color:var(--ink3);font-variant-numeric:tabular-nums;padding-right:2px;}
+.pbtn{
+  width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex:none;color:var(--ink2);
+}
+.pbtn.big{
+  width:62px;height:62px;background:var(--accent);color:#fff;font-size:22px;
+  box-shadow:0 6px 16px rgba(160,60,44,.28);
+}
+.pbtn:active{transform:scale(.93);}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;}
+.bar > i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .2s linear;}
+.speed{
+  font-size:13px;border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;color:var(--ink2);flex:none;background:var(--card);margin-left:8px;
+}
+.autoplay{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:4px;flex:none;}
+
+.toast{
+  position:fixed;left:50%;bottom:calc(var(--player-h) + 24px);transform:translate(-50%,10px);
+  background:rgba(34,31,27,.92);color:#fff;padding:12px 20px;border-radius:12px;
+  font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:80vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+.foot{margin:36px 0 0;text-align:center;font-size:13px;color:var(--ink3);line-height:2;}
+.call{
+  display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+  border:1px solid var(--line);border-radius:999px;padding:10px 20px;
+  font-size:15px;color:var(--ink2);text-decoration:none;
+}
